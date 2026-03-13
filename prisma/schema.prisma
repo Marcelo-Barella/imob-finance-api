@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ApiKey {
+  id        String   @id @default(uuid())
+  keyHash   String   @unique
+  name      String
+  createdAt DateTime @default(now())
+}
+
+model Webhook {
+  id       String   @id @default(uuid())
+  url      String
+  events   String
+  secret   String?
+  active   Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Entrada {
+  id          String   @id @default(uuid())
+  amount      Float
+  description String
+  date        DateTime
+  category    String?
+  source      String?
+  createdAt   DateTime @default(now())
+}
+
+model Saida {
+  id          String   @id @default(uuid())
+  amount      Float
+  description String
+  date        DateTime
+  category    String?
+  createdAt   DateTime @default(now())
+}
